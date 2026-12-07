@@ -1,0 +1,111 @@
+{
+  "id": "08-session-8",
+  "session": "08",
+  "date": "9.12",
+  "title": "בקרת איכות: מתקלה לתיקון, 17 מושגים",
+  "map": "00-map.jpg",
+  "concepts": [
+    {
+      "n": "01",
+      "name": "בקרת איכות",
+      "en": "quality assurance",
+      "file": "01-quality-assurance.jpg"
+    },
+    {
+      "n": "02",
+      "name": "סביבת בדיקות",
+      "en": "test environment",
+      "file": "02-test-environment.jpg"
+    },
+    {
+      "n": "03",
+      "name": "תרחיש בדיקה",
+      "en": "test scenario",
+      "file": "03-test-scenario.jpg"
+    },
+    {
+      "n": "04",
+      "name": "תוצאה צפויה",
+      "en": "expected result",
+      "file": "04-expected-result.jpg"
+    },
+    {
+      "n": "05",
+      "name": "בדיקת קבלה",
+      "en": "acceptance test",
+      "file": "05-acceptance-test.jpg"
+    },
+    {
+      "n": "06",
+      "name": "מקרה קצה",
+      "en": "edge case",
+      "file": "06-edge-case.jpg"
+    },
+    {
+      "n": "07",
+      "name": "תוצאה בפועל",
+      "en": "actual result",
+      "file": "07-actual-result.jpg"
+    },
+    {
+      "n": "08",
+      "name": "תקלה",
+      "en": "bug",
+      "file": "08-bug.jpg"
+    },
+    {
+      "n": "09",
+      "name": "סוג כשל",
+      "en": "failure type",
+      "file": "09-failure-type.jpg"
+    },
+    {
+      "n": "10",
+      "name": "ראיה",
+      "en": "evidence",
+      "file": "10-evidence.jpg"
+    },
+    {
+      "n": "11",
+      "name": "מצב שגיאה",
+      "en": "error state",
+      "file": "11-error-state.jpg"
+    },
+    {
+      "n": "12",
+      "name": "דיווח תקלה",
+      "en": "bug report",
+      "file": "12-bug-report.jpg"
+    },
+    {
+      "n": "13",
+      "name": "שחזור תקלה",
+      "en": "reproduction steps",
+      "file": "13-reproduction-steps.jpg"
+    },
+    {
+      "n": "14",
+      "name": "חומרה",
+      "en": "severity",
+      "file": "14-severity.jpg"
+    },
+    {
+      "n": "15",
+      "name": "עדיפות",
+      "en": "priority",
+      "file": "15-priority.jpg"
+    },
+    {
+      "n": "16",
+      "name": "בעל התקלה",
+      "en": "bug owner",
+      "file": "16-bug-owner.jpg"
+    },
+    {
+      "n": "17",
+      "name": "רגרסיה",
+      "en": "regression",
+      "file": "17-regression.jpg"
+    }
+  ]
+}
