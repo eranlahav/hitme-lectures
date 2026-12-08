@@ -7,105 +7,105 @@
   "concepts": [
     {
       "n": "01",
-      "name": "בקרת איכות",
-      "en": "quality assurance",
-      "file": "01-quality-assurance.jpg"
+      "name": "תרחיש בדיקה",
+      "en": "test scenario",
+      "file": "01-test-scenario.jpg"
     },
     {
       "n": "02",
-      "name": "סביבת בדיקות",
-      "en": "test environment",
-      "file": "02-test-environment.jpg"
+      "name": "תוצאה צפויה",
+      "en": "expected result",
+      "file": "02-expected-result.jpg"
     },
     {
       "n": "03",
-      "name": "תרחיש בדיקה",
-      "en": "test scenario",
-      "file": "03-test-scenario.jpg"
+      "name": "תוצאה בפועל",
+      "en": "actual result",
+      "file": "03-actual-result.jpg"
     },
     {
       "n": "04",
-      "name": "תוצאה צפויה",
-      "en": "expected result",
-      "file": "04-expected-result.jpg"
+      "name": "תקלה",
+      "en": "bug",
+      "file": "04-bug.jpg"
     },
     {
       "n": "05",
-      "name": "בדיקת קבלה",
-      "en": "acceptance test",
-      "file": "05-acceptance-test.jpg"
+      "name": "דיווח תקלה",
+      "en": "bug report",
+      "file": "05-bug-report.jpg"
     },
     {
       "n": "06",
-      "name": "מקרה קצה",
-      "en": "edge case",
-      "file": "06-edge-case.jpg"
+      "name": "סביבת בדיקה",
+      "en": "test environment",
+      "file": "06-test-environment.jpg"
     },
     {
       "n": "07",
-      "name": "תוצאה בפועל",
-      "en": "actual result",
-      "file": "07-actual-result.jpg"
+      "name": "צעדי שחזור",
+      "en": "steps to reproduce",
+      "file": "07-steps-to-reproduce.jpg"
     },
     {
       "n": "08",
-      "name": "תקלה",
-      "en": "bug",
-      "file": "08-bug.jpg"
+      "name": "יומן אירועים",
+      "en": "event log",
+      "file": "08-event-log.jpg"
     },
     {
       "n": "09",
-      "name": "סוג כשל",
-      "en": "failure type",
-      "file": "09-failure-type.jpg"
+      "name": "גורם שורש",
+      "en": "root cause",
+      "file": "09-root-cause.jpg"
     },
     {
       "n": "10",
-      "name": "ראיה",
-      "en": "evidence",
-      "file": "10-evidence.jpg"
+      "name": "חומרה",
+      "en": "severity",
+      "file": "10-severity.jpg"
     },
     {
       "n": "11",
-      "name": "מצב שגיאה",
-      "en": "error state",
-      "file": "11-error-state.jpg"
+      "name": "עדיפות",
+      "en": "priority",
+      "file": "11-priority.jpg"
     },
     {
       "n": "12",
-      "name": "דיווח תקלה",
-      "en": "bug report",
-      "file": "12-bug-report.jpg"
+      "name": "תיקון קוד",
+      "en": "code fix",
+      "file": "12-code-fix.jpg"
     },
     {
       "n": "13",
-      "name": "שחזור תקלה",
-      "en": "reproduction steps",
-      "file": "13-reproduction-steps.jpg"
+      "name": "סקירת קוד",
+      "en": "code review",
+      "file": "13-code-review.jpg"
     },
     {
       "n": "14",
-      "name": "חומרה",
-      "en": "severity",
-      "file": "14-severity.jpg"
+      "name": "בדיקה חוזרת",
+      "en": "retest",
+      "file": "14-retest.jpg"
     },
     {
       "n": "15",
-      "name": "עדיפות",
-      "en": "priority",
-      "file": "15-priority.jpg"
+      "name": "בדיקת רגרסיה",
+      "en": "regression test",
+      "file": "15-regression-test.jpg"
     },
     {
       "n": "16",
-      "name": "בעל התקלה",
-      "en": "bug owner",
-      "file": "16-bug-owner.jpg"
+      "name": "סגירת תקלה",
+      "en": "closing a bug",
+      "file": "16-closing-a-bug.jpg"
     },
     {
       "n": "17",
-      "name": "רגרסיה",
-      "en": "regression",
-      "file": "17-regression.jpg"
+      "name": "פתיחה מחדש",
+      "en": "reopening",
+      "file": "17-reopening.jpg"
     }
   ]
 }
