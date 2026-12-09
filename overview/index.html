@@ -89,6 +89,42 @@ figcaption { font-size: 14px; color: var(--text-2); margin-top: 6px; }
 .privacy p { font-size: 14px; margin: 4px 0; }
 footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
 
+
+details.sec > summary, .session details > summary { list-style: none; cursor: pointer; position: relative; padding-inline-end: 34px; }
+details.sec > summary::-webkit-details-marker, .session details > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after, .session details > summary::after { content: ""; position: absolute; inset-inline-end: 6px; top: 50%; width: 9px; height: 9px; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+details.sec:not([open]) > summary::after, .session details:not([open]) > summary::after { transform: translateY(-30%) rotate(135deg); }
+details.sec > summary { margin-top: 52px; }
+details.sec > summary h2 { margin: 0 0 6px; display: inline; }
+details.sec > summary:focus-visible, .session details > summary:focus-visible, .pt:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.session details > summary h3 { margin-bottom: 0; }
+.session details[open] > summary h3 { margin-bottom: 10px; }
+.sparks { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; margin-top: 14px; }
+.spark { margin: 0; padding: 12px 14px 6px; }
+.spark figcaption { margin: 0 0 4px; font-size: 14px; }
+.spark figcaption b { display: block; font-size: 16px; }
+.spark svg { width: 100%; height: auto; display: block; overflow: visible; }
+.spark .grid { stroke: var(--line); stroke-width: 1; }
+.spark .ax { font: 11px var(--font); fill: var(--text-2); }
+.spark .faint { opacity: .5; }
+.spark .ln { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.spark .gap { stroke-dasharray: 3 4; }
+.spark .dot { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+.spark .hit { fill: transparent; }
+.spark .pt:hover .dot, .spark .pt:focus .dot { r: 6; }
+.spark .vl { font: 500 12px var(--mono); fill: var(--text); }
+.tbl { margin-top: 10px; }
+.tbl summary { cursor: pointer; font-size: 14px; color: var(--accent); }
+.tblwrap { overflow-x: auto; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--glass); border-radius: 12px; }
+th, td { padding: 7px 10px; text-align: start; border-bottom: 1px solid var(--line); color: var(--text-2); }
+thead th { color: var(--text); font-weight: 500; }
+td { font-family: var(--mono); }
+table.res td { text-align: center; }
+table.res tr.sum th, table.res tr.sum td { color: var(--text); font-weight: 500; }
+.findings { margin-top: 10px; }
+@media (min-width: 720px) { .sparks { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
 @media (min-width: 720px) {
   .stats { grid-template-columns: repeat(4, minmax(0,1fr)); }
   .pillars { grid-template-columns: repeat(3, minmax(0,1fr)); }
@@ -113,15 +149,18 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
     <div class="stat glass"><div class="big">4.6</div><div class="lbl">ממוצע המשוב על מפגש 8, מתוך 5</div></div>
   </div>
 
-  <h2>על מה הקורס</h2>
+  <details class="sec">
+  <summary><h2>על מה הקורס</h2></summary>
   <p class="lead">הכיתה בונה יחד מוצר אמיתי אחד: אפליקציה לסטודנטים של המכון. בדרך, מעצבים לומדים לעבוד כמו צוות מוצר, עם מחקר, החלטות מנומקות, וכלי בינה מלאכותית.</p>
   <ul class="pillars">
     <li class="glass"><b>מוצר אחד, אחריות אישית</b>כל סטודנט אחראי לחלק ממוצר משותף, וכל החלטה צריכה נימוק וראיה.</li>
     <li class="glass"><b>כלים של צוותי מוצר</b>הסטודנטים עובדים במאגר קוד משותף ומגישים עבודות כמו בחברת תוכנה. כל 17 הסטודנטים הוזמנו למאגר.</li>
     <li class="glass"><b>בינה מלאכותית ככלי עבודה</b>הסוכנים עוזרים לחקור, לנסח ולבנות. ההחלטות נשארות אצל הסטודנטים.</li>
   </ul>
+  </details>
 
-  <h2>איך הכיתה בנויה</h2>
+  <details class="sec">
+  <summary><h2>איך הכיתה בנויה</h2></summary>
   <p class="lead">17 סטודנטים, 17 מקצועות, מוצר אחד. כל סטודנט אחראי על מקצוע אחד. בנוסף, כל סטודנט שייך לשני מבנים: גילדה וחוליה.</p>
   <ul class="pillars">
     <li class="glass"><b>מקצוע</b>ארבעה מהמקצועות הם בעלי פיצ׳ר, שלוקחים צורך מהמחקר ומובילים. שלושה עשר הם מקצועות רוחביים, כמו מיתוג, מדידה, נגישות ודף הבית, שעוברים דרך כל הפיצ׳רים.</li>
@@ -146,13 +185,61 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
     <li class="glass"><b>חוליית פיצ׳ר קורסים</b>עם שפה חזותית ומילולית; זהות וניהול משתמשים; וניהול, תמיכה ובקרת איכות.</li>
   </ul>
   <p class="note">בדף הזה אין שמות של סטודנטים, רק מקצועות.</p>
+  </details>
 
-  <h2>המפגשים</h2>
-  <p class="lead">המפגש האחרון למעלה.</p>
+  <details class="sec" open id="test-1">
+  <summary><h2>מבדק המשתמשים הראשון</h2></summary>
+  <p class="lead">במפגש 8, לראשונה, סטודנטים מהמכון שלא מכירים את האפליקציה ניסו אותה בטלפון. כל נבדק קיבל משימה אחת או שתיים, בחדר נפרד, והכיתה צפתה בשידור ורשמה כל קושי ביומן צפייה משותף.</p>
+  <div class="stats">
+    <div class="stat glass"><div class="big">8</div><div class="lbl">נבדקים, ובהם משרתי מילואים</div></div>
+    <div class="stat glass"><div class="big">7</div><div class="lbl">משימות, בכל ארבעת הפיצ׳רים ובדף הבית</div></div>
+    <div class="stat glass"><div class="big">9</div><div class="lbl">סטודנטים שצפו ורשמו ביומן</div></div>
+    <div class="stat glass"><div class="big">80</div><div class="lbl">הערות ביומן הצפייה</div></div>
+  </div>
+
+  <h3>איך הלך בכל משימה</h3>
+  <div class="tblwrap"><table class="res">
+    <thead><tr><th>משימה</th><th>ניסיונות</th><th>הצליחו בקלות</th><th>הצליחו בקושי</th><th>לא הצליחו</th></tr></thead>
+    <tbody>
+      <tr><th>כניסה ושאלון ראשון</th><td>2</td><td>2</td><td>0</td><td>0</td></tr>
+      <tr><th>קורסים: למצוא קורס ולדרג אותו</th><td>4</td><td>1</td><td>2</td><td>1</td></tr>
+      <tr><th>מסלול קריירה: חיפוש עבודה</th><td>4</td><td>1</td><td>2</td><td>1</td></tr>
+      <tr><th>מילואים: מה מגיע לי</th><td>2</td><td>0</td><td>2</td><td>0</td></tr>
+      <tr><th>לפרסם הודעה בדף הבית</th><td>3</td><td>0</td><td>3</td><td>0</td></tr>
+      <tr><th>להדפיס פוסטר באתר חיצוני</th><td>2</td><td>0</td><td>1</td><td>1</td></tr>
+      <tr class="sum"><th>סך הכול</th><td>17</td><td>4</td><td>10</td><td>3</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">הסיווג לפי רוב הצופים בכל ניסיון. עדיין לא הייתה הגדרה משותפת מראש למה נחשב הצלחה, ולכן אלה סימנים ולא מדידה. המשימה השביעית הייתה בחירה בין שתי הצעות ללוגו: כל שלושת הנבדקים שנשאלו העדיפו את הלוגו בכתב רגיל על פני הכתב המחובר, כי הוא קריא ורשמי יותר.</p>
+
+  <h3>מה למדנו</h3>
+  <ul class="pillars findings">
+    <li class="glass"><b>קשה לחזור אחורה</b>זה עלה כמעט בכל המשימות: אין כפתור חזרה ברור, אין יציאה מהשיחה עם הבוט, והתפריט התחתון קטן ונעלם בגלילה.</li>
+    <li class="glass"><b>הצעד הראשון ברור, הצעד הבא לא</b>במילואים הנבדקים ראו מה מגיע להם, אבל שאלו ״מה עוד אני צריכה לעשות, ואיך המרצה מאשר?״. במסלול הקריירה נתקעו במעבר משלב לשלב.</li>
+    <li class="glass"><b>מילים שלא מובנות</b>״פוסטר״, ״פתק״, ״זכויות אקסטרה״ ו״עשיתי את הקורס״ נקראו אחרת ממה שהתכוונו. חלק מהבלבול היה גם בניסוח המשימה שלנו.</li>
+    <li class="glass"><b>אתר חיצוני בלי הכנה</b>ההדפסה, שעוברת לאתר של גורם אחר, הייתה המשימה הקשה ביותר. צריך להסביר מראש מה יקרה שם, ולפתוח אותו בלשונית חדשה.</li>
+    <li class="glass"><b>אין אישור שהפעולה הצליחה</b>אחרי פרסום הודעה אין תצוגה מקדימה ואין אישור, וחלק מהנבדקים לא ידעו אם ההודעה עלתה.</li>
+    <li class="glass"><b>מה משנים במבדק הבא</b>הגדרת הצלחה מראש לכל משימה, עשר דקות לכל פיצ׳ר, איפוס האפליקציה בין נבדקים, והקלטה שתופסת גם את המסך.</li>
+  </ul>
+  <p class="note">כל בעל פיצ׳ר מקבל את ההערות על הפיצ׳ר שלו ומתקן בעצמו לפני המבדק השני, במפגש 9.</p>
+  </details>
+
+  <details class="sec" open id="feedback-trend">
+  <summary><h2>המשוב לאורך הקורס</h2></summary>
+  <p class="lead">בסוף כל מפגש הסטודנטים עונים על סקר קצר, מ־1 עד 5. <b>הקצב עלה מ־3.2 במפגש 6 ל־4.5 במפגש 8, והבהירות של הרעיונות מ־3.5 במפגש 4 ל־4.8.</b> מה שעוד לא חזר לרמה של תחילת הקורס: הבהירות של מה עושים עד המפגש הבא (4.4 במפגש 1, 4.2 עכשיו).</p>
+  <div class="sparks"><figure class="spark glass"><figcaption><b>הקצב התאים</b><span>4.4 במפגש 1, 4.5 במפגש 8, השפל 3.2 במפגש 6</span></figcaption><svg viewBox="0 0 300 118" role="img" aria-label="הקצב התאים: 4.4 במפגש 1, 4.5 במפגש 8, השפל 3.2 במפגש 6"><line x1="14" x2="270" y1="77.2" y2="77.2" class="grid"/><text x="298" y="81.2" class="ax" text-anchor="end">3</text><line x1="14" x2="270" y1="47.6" y2="47.6" class="grid"/><text x="298" y="51.6" class="ax" text-anchor="end">4</text><line x1="14" x2="270" y1="18.0" y2="18.0" class="grid"/><text x="298" y="22.0" class="ax" text-anchor="end">5</text><polyline points="270.0,35.2 233.4,40.2 196.9,34.9 160.3,55.6 123.7,66.0 87.1,70.4" class="ln"/><line x1="87.1" y1="70.4" x2="14.0" y2="32.8" class="ln gap"/><g class="pt" tabindex="0"><circle cx="270.0" cy="35.2" r="12" class="hit"/><circle cx="270.0" cy="35.2" r="4" class="dot"/><title>מפגש 1: 4.4 (12 ענו)</title></g><text x="270.0" y="110" class="ax" text-anchor="middle">1</text><g class="pt" tabindex="0"><circle cx="233.4" cy="40.2" r="12" class="hit"/><circle cx="233.4" cy="40.2" r="4" class="dot"/><title>מפגש 2: 4.2 (12 ענו)</title></g><text x="233.4" y="110" class="ax" text-anchor="middle">2</text><g class="pt" tabindex="0"><circle cx="196.9" cy="34.9" r="12" class="hit"/><circle cx="196.9" cy="34.9" r="4" class="dot"/><title>מפגש 3: 4.4 (14 ענו)</title></g><text x="196.9" y="110" class="ax" text-anchor="middle">3</text><g class="pt" tabindex="0"><circle cx="160.3" cy="55.6" r="12" class="hit"/><circle cx="160.3" cy="55.6" r="4" class="dot"/><title>מפגש 4: 3.7 (11 ענו)</title></g><text x="160.3" y="110" class="ax" text-anchor="middle">4</text><g class="pt" tabindex="0"><circle cx="123.7" cy="66.0" r="12" class="hit"/><circle cx="123.7" cy="66.0" r="4" class="dot"/><title>מפגש 5: 3.4 (16 ענו)</title></g><text x="123.7" y="110" class="ax" text-anchor="middle">5</text><g class="pt" tabindex="0"><circle cx="87.1" cy="70.4" r="12" class="hit"/><circle cx="87.1" cy="70.4" r="4" class="dot"/><title>מפגש 6: 3.2 (13 ענו)</title></g><text x="87.1" y="110" class="ax" text-anchor="middle">6</text><g class="pt" tabindex="0"><circle cx="14.0" cy="32.8" r="12" class="hit"/><circle cx="14.0" cy="32.8" r="4" class="dot"/><title>מפגש 8: 4.5 (10 ענו)</title></g><text x="14.0" y="110" class="ax" text-anchor="middle">8</text><text x="50.6" y="110" class="ax faint" text-anchor="middle">7</text><text x="270.0" y="26.2" class="vl" text-anchor="middle">4.4</text><text x="14.0" y="23.8" class="vl" text-anchor="middle">4.5</text><text x="87.1" y="87.4" class="vl lo" text-anchor="middle">3.2</text></svg></figure><figure class="spark glass"><figcaption><b>הרעיונות המרכזיים ברורים</b><span>4.5 במפגש 1, 4.8 במפגש 8, השפל 3.5 במפגש 4</span></figcaption><svg viewBox="0 0 300 118" role="img" aria-label="הרעיונות המרכזיים ברורים: 4.5 במפגש 1, 4.8 במפגש 8, השפל 3.5 במפגש 4"><line x1="14" x2="270" y1="77.2" y2="77.2" class="grid"/><text x="298" y="81.2" class="ax" text-anchor="end">3</text><line x1="14" x2="270" y1="47.6" y2="47.6" class="grid"/><text x="298" y="51.6" class="ax" text-anchor="end">4</text><line x1="14" x2="270" y1="18.0" y2="18.0" class="grid"/><text x="298" y="22.0" class="ax" text-anchor="end">5</text><polyline points="270.0,32.8 233.4,42.6 196.9,41.4 160.3,60.9 123.7,38.4 87.1,40.8" class="ln"/><line x1="87.1" y1="40.8" x2="14.0" y2="23.9" class="ln gap"/><g class="pt" tabindex="0"><circle cx="270.0" cy="32.8" r="12" class="hit"/><circle cx="270.0" cy="32.8" r="4" class="dot"/><title>מפגש 1: 4.5 (12 ענו)</title></g><text x="270.0" y="110" class="ax" text-anchor="middle">1</text><g class="pt" tabindex="0"><circle cx="233.4" cy="42.6" r="12" class="hit"/><circle cx="233.4" cy="42.6" r="4" class="dot"/><title>מפגש 2: 4.2 (12 ענו)</title></g><text x="233.4" y="110" class="ax" text-anchor="middle">2</text><g class="pt" tabindex="0"><circle cx="196.9" cy="41.4" r="12" class="hit"/><circle cx="196.9" cy="41.4" r="4" class="dot"/><title>מפגש 3: 4.2 (14 ענו)</title></g><text x="196.9" y="110" class="ax" text-anchor="middle">3</text><g class="pt" tabindex="0"><circle cx="160.3" cy="60.9" r="12" class="hit"/><circle cx="160.3" cy="60.9" r="4" class="dot"/><title>מפגש 4: 3.5 (11 ענו)</title></g><text x="160.3" y="110" class="ax" text-anchor="middle">4</text><g class="pt" tabindex="0"><circle cx="123.7" cy="38.4" r="12" class="hit"/><circle cx="123.7" cy="38.4" r="4" class="dot"/><title>מפגש 5: 4.3 (16 ענו)</title></g><text x="123.7" y="110" class="ax" text-anchor="middle">5</text><g class="pt" tabindex="0"><circle cx="87.1" cy="40.8" r="12" class="hit"/><circle cx="87.1" cy="40.8" r="4" class="dot"/><title>מפגש 6: 4.2 (13 ענו)</title></g><text x="87.1" y="110" class="ax" text-anchor="middle">6</text><g class="pt" tabindex="0"><circle cx="14.0" cy="23.9" r="12" class="hit"/><circle cx="14.0" cy="23.9" r="4" class="dot"/><title>מפגש 8: 4.8 (10 ענו)</title></g><text x="14.0" y="110" class="ax" text-anchor="middle">8</text><text x="50.6" y="110" class="ax faint" text-anchor="middle">7</text><text x="270.0" y="23.8" class="vl" text-anchor="middle">4.5</text><text x="14.0" y="14.9" class="vl" text-anchor="middle">4.8</text><text x="160.3" y="77.9" class="vl lo" text-anchor="middle">3.5</text></svg></figure><figure class="spark glass"><figcaption><b>ברור מה עושים עד המפגש הבא</b><span>4.4 במפגש 1, 4.2 במפגש 8, השפל 2.9 במפגש 4</span></figcaption><svg viewBox="0 0 300 118" role="img" aria-label="ברור מה עושים עד המפגש הבא: 4.4 במפגש 1, 4.2 במפגש 8, השפל 2.9 במפגש 4"><line x1="14" x2="270" y1="77.2" y2="77.2" class="grid"/><text x="298" y="81.2" class="ax" text-anchor="end">3</text><line x1="14" x2="270" y1="47.6" y2="47.6" class="grid"/><text x="298" y="51.6" class="ax" text-anchor="end">4</text><line x1="14" x2="270" y1="18.0" y2="18.0" class="grid"/><text x="298" y="22.0" class="ax" text-anchor="end">5</text><polyline points="270.0,35.2 233.4,52.6 196.9,32.8 160.3,79.9 123.7,42.0 87.1,40.8" class="ln"/><line x1="87.1" y1="40.8" x2="14.0" y2="41.7" class="ln gap"/><g class="pt" tabindex="0"><circle cx="270.0" cy="35.2" r="12" class="hit"/><circle cx="270.0" cy="35.2" r="4" class="dot"/><title>מפגש 1: 4.4 (12 ענו)</title></g><text x="270.0" y="110" class="ax" text-anchor="middle">1</text><g class="pt" tabindex="0"><circle cx="233.4" cy="52.6" r="12" class="hit"/><circle cx="233.4" cy="52.6" r="4" class="dot"/><title>מפגש 2: 3.8 (12 ענו)</title></g><text x="233.4" y="110" class="ax" text-anchor="middle">2</text><g class="pt" tabindex="0"><circle cx="196.9" cy="32.8" r="12" class="hit"/><circle cx="196.9" cy="32.8" r="4" class="dot"/><title>מפגש 3: 4.5 (14 ענו)</title></g><text x="196.9" y="110" class="ax" text-anchor="middle">3</text><g class="pt" tabindex="0"><circle cx="160.3" cy="79.9" r="12" class="hit"/><circle cx="160.3" cy="79.9" r="4" class="dot"/><title>מפגש 4: 2.9 (11 ענו)</title></g><text x="160.3" y="110" class="ax" text-anchor="middle">4</text><g class="pt" tabindex="0"><circle cx="123.7" cy="42.0" r="12" class="hit"/><circle cx="123.7" cy="42.0" r="4" class="dot"/><title>מפגש 5: 4.2 (16 ענו)</title></g><text x="123.7" y="110" class="ax" text-anchor="middle">5</text><g class="pt" tabindex="0"><circle cx="87.1" cy="40.8" r="12" class="hit"/><circle cx="87.1" cy="40.8" r="4" class="dot"/><title>מפגש 6: 4.2 (13 ענו)</title></g><text x="87.1" y="110" class="ax" text-anchor="middle">6</text><g class="pt" tabindex="0"><circle cx="14.0" cy="41.7" r="12" class="hit"/><circle cx="14.0" cy="41.7" r="4" class="dot"/><title>מפגש 8: 4.2 (10 ענו)</title></g><text x="14.0" y="110" class="ax" text-anchor="middle">8</text><text x="50.6" y="110" class="ax faint" text-anchor="middle">7</text><text x="270.0" y="26.2" class="vl" text-anchor="middle">4.4</text><text x="14.0" y="32.7" class="vl" text-anchor="middle">4.2</text><text x="160.3" y="96.9" class="vl lo" text-anchor="middle">2.9</text></svg></figure><figure class="spark glass"><figcaption><b>הפעילויות עזרו ללמוד באופן פעיל</b><span>4.8 במפגש 1, 4.7 במפגש 8, השפל 4.0 במפגש 4</span></figcaption><svg viewBox="0 0 300 118" role="img" aria-label="הפעילויות עזרו ללמוד באופן פעיל: 4.8 במפגש 1, 4.7 במפגש 8, השפל 4.0 במפגש 4"><line x1="14" x2="270" y1="77.2" y2="77.2" class="grid"/><text x="298" y="81.2" class="ax" text-anchor="end">3</text><line x1="14" x2="270" y1="47.6" y2="47.6" class="grid"/><text x="298" y="51.6" class="ax" text-anchor="end">4</text><line x1="14" x2="270" y1="18.0" y2="18.0" class="grid"/><text x="298" y="22.0" class="ax" text-anchor="end">5</text><polyline points="270.0,23.0 233.4,32.8 196.9,43.5 160.3,47.6 123.7,32.8 87.1,43.2" class="ln"/><line x1="87.1" y1="43.2" x2="14.0" y2="26.9" class="ln gap"/><g class="pt" tabindex="0"><circle cx="270.0" cy="23.0" r="12" class="hit"/><circle cx="270.0" cy="23.0" r="4" class="dot"/><title>מפגש 1: 4.8 (12 ענו)</title></g><text x="270.0" y="110" class="ax" text-anchor="middle">1</text><g class="pt" tabindex="0"><circle cx="233.4" cy="32.8" r="12" class="hit"/><circle cx="233.4" cy="32.8" r="4" class="dot"/><title>מפגש 2: 4.5 (12 ענו)</title></g><text x="233.4" y="110" class="ax" text-anchor="middle">2</text><g class="pt" tabindex="0"><circle cx="196.9" cy="43.5" r="12" class="hit"/><circle cx="196.9" cy="43.5" r="4" class="dot"/><title>מפגש 3: 4.1 (14 ענו)</title></g><text x="196.9" y="110" class="ax" text-anchor="middle">3</text><g class="pt" tabindex="0"><circle cx="160.3" cy="47.6" r="12" class="hit"/><circle cx="160.3" cy="47.6" r="4" class="dot"/><title>מפגש 4: 4.0 (11 ענו)</title></g><text x="160.3" y="110" class="ax" text-anchor="middle">4</text><g class="pt" tabindex="0"><circle cx="123.7" cy="32.8" r="12" class="hit"/><circle cx="123.7" cy="32.8" r="4" class="dot"/><title>מפגש 5: 4.5 (16 ענו)</title></g><text x="123.7" y="110" class="ax" text-anchor="middle">5</text><g class="pt" tabindex="0"><circle cx="87.1" cy="43.2" r="12" class="hit"/><circle cx="87.1" cy="43.2" r="4" class="dot"/><title>מפגש 6: 4.2 (13 ענו)</title></g><text x="87.1" y="110" class="ax" text-anchor="middle">6</text><g class="pt" tabindex="0"><circle cx="14.0" cy="26.9" r="12" class="hit"/><circle cx="14.0" cy="26.9" r="4" class="dot"/><title>מפגש 8: 4.7 (10 ענו)</title></g><text x="14.0" y="110" class="ax" text-anchor="middle">8</text><text x="50.6" y="110" class="ax faint" text-anchor="middle">7</text><text x="270.0" y="14.0" class="vl" text-anchor="middle">4.8</text><text x="14.0" y="17.9" class="vl" text-anchor="middle">4.7</text><text x="160.3" y="64.6" class="vl lo" text-anchor="middle">4.0</text></svg></figure><figure class="spark glass"><figcaption><b>נוח לשאול ולהביע דעה</b><span>4.8 במפגש 1, 4.7 במפגש 8</span></figcaption><svg viewBox="0 0 300 118" role="img" aria-label="נוח לשאול ולהביע דעה: 4.8 במפגש 1, 4.7 במפגש 8"><line x1="14" x2="270" y1="77.2" y2="77.2" class="grid"/><text x="298" y="81.2" class="ax" text-anchor="end">3</text><line x1="14" x2="270" y1="47.6" y2="47.6" class="grid"/><text x="298" y="51.6" class="ax" text-anchor="end">4</text><line x1="14" x2="270" y1="18.0" y2="18.0" class="grid"/><text x="298" y="22.0" class="ax" text-anchor="end">5</text><polyline points="270.0,23.0 233.4,27.8 196.9,28.7 160.3,34.3 123.7,31.0 87.1,24.8" class="ln"/><line x1="87.1" y1="24.8" x2="14.0" y2="26.9" class="ln gap"/><g class="pt" tabindex="0"><circle cx="270.0" cy="23.0" r="12" class="hit"/><circle cx="270.0" cy="23.0" r="4" class="dot"/><title>מפגש 1: 4.8 (12 ענו)</title></g><text x="270.0" y="110" class="ax" text-anchor="middle">1</text><g class="pt" tabindex="0"><circle cx="233.4" cy="27.8" r="12" class="hit"/><circle cx="233.4" cy="27.8" r="4" class="dot"/><title>מפגש 2: 4.7 (12 ענו)</title></g><text x="233.4" y="110" class="ax" text-anchor="middle">2</text><g class="pt" tabindex="0"><circle cx="196.9" cy="28.7" r="12" class="hit"/><circle cx="196.9" cy="28.7" r="4" class="dot"/><title>מפגש 3: 4.6 (14 ענו)</title></g><text x="196.9" y="110" class="ax" text-anchor="middle">3</text><g class="pt" tabindex="0"><circle cx="160.3" cy="34.3" r="12" class="hit"/><circle cx="160.3" cy="34.3" r="4" class="dot"/><title>מפגש 4: 4.5 (11 ענו)</title></g><text x="160.3" y="110" class="ax" text-anchor="middle">4</text><g class="pt" tabindex="0"><circle cx="123.7" cy="31.0" r="12" class="hit"/><circle cx="123.7" cy="31.0" r="4" class="dot"/><title>מפגש 5: 4.6 (16 ענו)</title></g><text x="123.7" y="110" class="ax" text-anchor="middle">5</text><g class="pt" tabindex="0"><circle cx="87.1" cy="24.8" r="12" class="hit"/><circle cx="87.1" cy="24.8" r="4" class="dot"/><title>מפגש 6: 4.8 (13 ענו)</title></g><text x="87.1" y="110" class="ax" text-anchor="middle">6</text><g class="pt" tabindex="0"><circle cx="14.0" cy="26.9" r="12" class="hit"/><circle cx="14.0" cy="26.9" r="4" class="dot"/><title>מפגש 8: 4.7 (10 ענו)</title></g><text x="14.0" y="110" class="ax" text-anchor="middle">8</text><text x="50.6" y="110" class="ax faint" text-anchor="middle">7</text><text x="270.0" y="14.0" class="vl" text-anchor="middle">4.8</text><text x="14.0" y="17.9" class="vl" text-anchor="middle">4.7</text></svg></figure></div>
+  <p class="note">מפגש 1 בצד ימין. במפגש 7 לא היה מפגש כיתה (שיחות זום לכל חוליה) ולא היה סקר, ולכן הקו מקווקו. בין 10 ל־16 מתוך 17 סטודנטים ענו בכל מפגש.</p>
+  <details class="tbl"><summary>הנתונים בטבלה</summary><div class="tblwrap"><table><thead><tr><th>מפגש</th><th>ענו</th><th>הקצב התאים</th><th>הרעיונות המרכזיים ברורים</th><th>ברור מה עושים עד המפגש הבא</th><th>הפעילויות עזרו ללמוד באופן פעיל</th><th>נוח לשאול ולהביע דעה</th></tr></thead><tbody><tr><th>מפגש 1</th><td>12</td><td>4.4</td><td>4.5</td><td>4.4</td><td>4.8</td><td>4.8</td></tr><tr><th>מפגש 2</th><td>12</td><td>4.2</td><td>4.2</td><td>3.8</td><td>4.5</td><td>4.7</td></tr><tr><th>מפגש 3</th><td>14</td><td>4.4</td><td>4.2</td><td>4.5</td><td>4.1</td><td>4.6</td></tr><tr><th>מפגש 4</th><td>11</td><td>3.7</td><td>3.5</td><td>2.9</td><td>4.0</td><td>4.5</td></tr><tr><th>מפגש 5</th><td>16</td><td>3.4</td><td>4.3</td><td>4.2</td><td>4.5</td><td>4.6</td></tr><tr><th>מפגש 6</th><td>13</td><td>3.2</td><td>4.2</td><td>4.2</td><td>4.2</td><td>4.8</td></tr><tr><th>מפגש 8</th><td>10</td><td>4.5</td><td>4.8</td><td>4.2</td><td>4.7</td><td>4.7</td></tr></tbody></table></div></details>
+  </details>
+
+  <details class="sec" open>
+  <summary><h2>המפגשים</h2></summary>
+  <p class="lead">המפגש האחרון למעלה. לחיצה על כותרת של מפגש פותחת או סוגרת אותו.</p>
 
   <article class="session glass" id="session-08">
-    <div class="eyebrow">מפגש 8 · 9.12</div>
-    <h3>אמצע הדרך: האפליקציה עובדת, ומשתמשים אמיתיים מנסים אותה</h3>
+    <details open>
+    <summary><div class="eyebrow">מפגש 8 · 9.12</div>
+    <h3>אמצע הדרך: האפליקציה עובדת, ומשתמשים אמיתיים מנסים אותה</h3></summary>
     <figure>
       <img src="../homework/img/session-08.jpg" alt="סיכום מפגש 8: מבדק המשתמשים הראשון. נוי שבתאי מציגה ליד מסך שעליו כתוב The role has evolved, על קולאז׳ של נייר קרוע" loading="lazy" width="1448" height="1086">
       <figcaption>סיכום מפגש 8: מבדק המשתמשים הראשון.</figcaption>
@@ -166,8 +253,8 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
       <li>יעדים אישיים, כמו שעושים בחברות בדצמבר: כל סטודנט הריץ פרומפט שסופר את העבודה שלו במאגר, ומילא על נייר טופס הערכה עצמית ויעד לחודש האחרון. כתיבה ביד, ולא בטופס מקוון, כדי לקבל תשובה כנה ולא מנוסחת.</li>
       <li>דיילי בעמידה מול האפליקציה על המסך. הדיון עבר משאלות של נראות לשאלות של היגיון: למה כל דבר נמצא במקום שלו, ומה המשתמש אמור להבין ממנו.</li>
       <li>מפת מושגים על בקרת איכות: 17 מושגים, מתרחיש בדיקה ועד פתיחה מחדש של תקלה, שהסטודנטים הכינו והסבירו.</li>
-      <li><b>מבדק משתמשים ראשון</b> על האפליקציה האמיתית: סטודנטים מהמכון שלא מכירים אותה, ובהם משרתי מילואים, קיבלו משימות בכל הפיצ׳רים, בחדר נפרד. הכיתה צפתה בזום ורשמה כל תקלה ביומן צפייה משותף. הממצאים העיקריים: ניווט (קשה לחזור אחורה, תפריט לא ברור), שליחה לאתרים חיצוניים בלי הכנה, ומילים שמבלבלות. מקצוע המחקר מסכם, וכל תקלה עוברת לבעלים שלה לתיקון.</li>
-      <li>שיחה בזום עם נוי שבתאי, מעצבת מוצר ואחראית מערכת עיצוב בתעשייה, על עבודה עם סוכני בינה מלאכותית: מערכת עיצוב כבסיס, סוכן עם כישורים שבודק את העיצוב מול הקוד, ואדם שבודק כל תוצר.</li>
+      <li><b>מבדק משתמשים ראשון</b> על האפליקציה האמיתית: סטודנטים מהמכון שלא מכירים אותה, ובהם משרתי מילואים, קיבלו משימות בכל הפיצ׳רים, בחדר נפרד. הכיתה צפתה בזום ורשמה כל תקלה ביומן צפייה משותף. המספרים והמסקנות בחלק <a href="#test-1">מבדק המשתמשים הראשון</a> למעלה. כל תקלה עוברת לבעלים שלה לתיקון.</li>
+      <li>אורחת בכיתה: נוי שבתאי, מעצבת מוצר ואחראית מערכת עיצוב בתעשייה, הגיעה לכיתה ודיברה על עבודה עם סוכני בינה מלאכותית: מערכת עיצוב כבסיס, סוכן עם כישורים שבודק את העיצוב מול הקוד, ואדם שבודק כל תוצר.</li>
     </ul>
     <p><b>משוב הסטודנטים</b> <span class="note">(10 ענו עד עכשיו, ממוצע מתוך 5)</span></p>
     <ul>
@@ -179,11 +266,13 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
     </ul>
     <p>הקצב, שהיה הציון הנמוך ביותר בשלושת המפגשים הקודמים (3.2 עד 3.7), עלה ל־4.5. מה שהסטודנטים כתבו שלמדו: כמה מבדק משתמשים עוזר למקד את העבודה, ואיך משהו שנראה לנו ברור נתפס אחרת אצל המשתמש; איך עובדים עם סוכנים ועם מערכת עיצוב; ומה צריך לשפר בפיצ׳ר שלהם. בקשה שחזרה: לעבור יחד על עבודה עם סוכנים.</p>
     <p><b>שיעורי בית עד מפגש 9:</b> כל תקלה מהמבדק נפתחת כפנייה ומתוקנת על ידי הבעלים שלה, תרחישי בדיקה מדויקים יותר למבדק שני, לוח השראה לכל פיצ׳ר, וגיוס של לפחות עשרה משתמשים ראשונים מחוץ לכיתה.</p>
+    </details>
   </article>
 
   <article class="session glass" id="session-06">
-    <div class="eyebrow">מפגש 6 · 25.11</div>
-    <h3>מתחת לממשק: איך אפליקציה בנויה, והמעבר מדגמים לאפליקציה עובדת</h3>
+    <details>
+    <summary><div class="eyebrow">מפגש 6 · 25.11</div>
+    <h3>מתחת לממשק: איך אפליקציה בנויה, והמעבר מדגמים לאפליקציה עובדת</h3></summary>
     <figure>
       <img src="../homework/img/session-06.jpg" alt="איור סיכום מפגש 6: מוקאפ לאפליקציה, מפת החלטות על קולאז׳ של נייר קרוע" loading="lazy" width="1672" height="941">
       <figcaption>סיכום מפגש 6: מוקאפ לאפליקציה.</figcaption>
@@ -201,22 +290,24 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
       <li>שלוש חוליות הציגו את הפיצ׳ר שלהן מול הכיתה, ובכל אחת נאספו הערות.</li>
       <li>הוצגו כלים חדשים שמראים איך הכיתה מקבלת החלטות: יומן החלטות כיתתי ועץ החלטות אישי לכל סטודנט.</li>
     </ul>
-    <p><b>משוב הסטודנטים</b> <span class="note">(12 ענו עד עכשיו, ממוצע מתוך 5)</span></p>
+    <p><b>משוב הסטודנטים</b> <span class="note">(13 ענו, ממוצע מתוך 5)</span></p>
     <ul>
       <li>הרגישו בנוח לשאול ולהביע דעה: <b>4.8</b></li>
       <li>הרעיונות המרכזיים היו ברורים: <b>4.2</b></li>
       <li>ברור מה עושים עד המפגש הבא: <b>4.2</b></li>
       <li>הפעילויות עזרו ללמוד באופן פעיל: <b>4.2</b></li>
-      <li>הקצב התאים: <b>3.3</b></li>
+      <li>הקצב התאים: <b>3.2</b></li>
     </ul>
-    <p>הקצב נשאר הציון הנמוך ביותר, ושניים מתוך 12 נתנו לו 1. מה שהסטודנטים כתבו שלמדו: איך האפליקציה בנויה (הצד הקדמי והאחורי, שרת מול מסד נתונים, ממשקי API), שדף הבית צריך להוביל לפעולה ולא רק להציג מידע, ואיך להתקדם ולעבוד נכון עם קלוד. מה שעדיין לא ברור לכמה מהם: מה בדיוק עושים עד המפגש הבא, ואיזה כיוון עיצובי נבחר. אחת הסטודנטיות ציינה שהתחושה שהמרצה אכפתי גם כלפי מי שהצטרף בזום עזרה לה.</p>
+    <p>הקצב נשאר הציון הנמוך ביותר, ושניים נתנו לו 1. מה שהסטודנטים כתבו שלמדו: איך האפליקציה בנויה (הצד הקדמי והאחורי, שרת מול מסד נתונים, ממשקי API), שדף הבית צריך להוביל לפעולה ולא רק להציג מידע, ואיך להתקדם ולעבוד נכון עם קלוד. מה שעדיין לא ברור לכמה מהם: מה בדיוק עושים עד המפגש הבא, ואיזה כיוון עיצובי נבחר. אחת הסטודנטיות ציינה שהתחושה שהמרצה אכפתי גם כלפי מי שהצטרף בזום עזרה לה.</p>
     <p>שינוי כיוון חשוב: מהשבוע הזה מובילי הפיצ׳רים מכניסים את הפיצ׳ר לאפליקציה האמיתית בעזרת סוכן בינה מלאכותית, ומעצבים לא מעבירים עוד סקיצות אלא דוחפים שינויים ישר לקוד. במפגש 8 האפליקציה אמורה לעבוד בטלפון של כולם.</p>
     <p><b>שיעורי בית עד מפגש 8:</b> עדכון ערכת הסוכן, גרסה ראשונה של כל פיצ׳ר בתוך האפליקציה, תוכן אמיתי לפיצ׳ר, הגדרה של "שימוש מוצלח" והכנה למבחן שימושיות עם כעשרה משתמשים, לוגו ושפה גרפית ראשונה. במקום מפגש כיתה ב־2.12, כל חוליה נפגשת שעה בזום בערב.</p>
+    </details>
   </article>
 
   <article class="session glass" id="session-05">
-    <div class="eyebrow">מפגש 5 · 18.11</div>
-    <h3>לומדים לעבוד עם בינה מלאכותית, וממשיכים לעבוד בחוליות</h3>
+    <details>
+    <summary><div class="eyebrow">מפגש 5 · 18.11</div>
+    <h3>לומדים לעבוד עם בינה מלאכותית, וממשיכים לעבוד בחוליות</h3></summary>
     <figure>
       <img src="../homework/img/session-05.jpg" alt="איור סיכום מפגש 5: מהבנה לעבודה" loading="lazy" width="1448" height="1086">
       <figcaption>סיכום מפגש 5: מהבנה לעבודה.</figcaption>
@@ -243,11 +334,13 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
     </ul>
     <p>הבהירות של שיעורי הבית עלתה בהרבה לעומת מפגש 4 (2.9), אבל הקצב קיבל את הציון הנמוך ביותר בקורס עד עכשיו. מה שהסטודנטים כתבו: הדבר המשמעותי ביותר שלמדו הוא איך לעבוד עם קלוד, ואחריו עבודת צוות וחלוקת תפקידים. לא ברור עדיין איך המשימות מתחלקות בין החוליה לבין העבודה האישית. כמה ביקשו להאט, כי זה המון מידע בזמן קצר.</p>
     <p><b>שיעורי בית עד מפגש 6:</b> כל חוליה בונה את החוויה המלאה של הפיצ׳ר שלה כמוקאפ עובד בקליקים, בלי עיצוב, ומציגה אותה בכיתה. בנוסף, כל סטודנט מתקדם במקצוע שלו ומסנכרן עם החוליה לפי השעות שיש לו.</p>
+    </details>
   </article>
 
   <article class="session glass" id="session-04">
-    <div class="eyebrow">מפגש 4 · 11.11</div>
-    <h3>הקפיצה: מחקר למוצר, וכל אחד לוקח מקצוע</h3>
+    <details>
+    <summary><div class="eyebrow">מפגש 4 · 11.11</div>
+    <h3>הקפיצה: מחקר למוצר, וכל אחד לוקח מקצוע</h3></summary>
     <figure>
       <img src="../homework/img/session-04.jpg" alt="איור סיכום מפגש 4: הקפיצה ממחקר למוצר, מסך הבית של HIT ME ושיעורי הבית" loading="lazy" width="1774" height="887">
       <figcaption>סיכום מפגש 4: הקפיצה ממחקר למוצר.</figcaption>
@@ -283,11 +376,13 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
     </ul>
     <p>בשלושת המפגשים הקודמים הציונים בשאלה "ברור מה עושים עד המפגש הבא" היו גבוהים יותר, ובמפגש הזה היא הנמוכה ביותר. מה שהסטודנטים כתבו: החלוקה לגילדות ולחוליות עוד לא ברורה, הקצב מהיר, ומה לעשות לפי המקצוע שנבחר. מה עבד: המשחק בפתיחה לחזרה על החומר, וחלוקת העבודה בשיעורי הבית.</p>
     <p><b>שיעורי בית עד מפגש 5:</b> לומדים לעומק את המקצוע שנבחר בכיתה ומגישים ביניים ביום ראשון (מה המקצוע, מה תמונת הניצחון, מה האתגרים, מה למדתי), ואז ביום שלישי 3 עד 5 סקיצות ותחילת עבודה, שמוצגות מהקבצים במאגר. הכניסה לסטודיו ויומן העיצוב נשארים. סקיצות, לא תוצר סופי.</p>
+    </details>
   </article>
 
   <article class="session glass" id="session-03">
-    <div class="eyebrow">מפגש 3 · 4.11</div>
-    <h3>מעבודה לבד לעבודה בצוות, וממחקר רחב למיקוד</h3>
+    <details>
+    <summary><div class="eyebrow">מפגש 3 · 4.11</div>
+    <h3>מעבודה לבד לעבודה בצוות, וממחקר רחב למיקוד</h3></summary>
     <figure>
       <img src="img/session-03-cover.jpg" alt="הכיתה יושבת במעגל על הדשא במפגש 3" loading="lazy" width="1448" height="1086">
       <figcaption>מפגש 3 על הדשא: השיחה על עבודה בצוות.</figcaption>
@@ -317,11 +412,13 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
       <li>תובנה ראשונה מהמחקר: יש פער בין השירותים שהמכון נותן לבין מה שסטודנטים מכירים ומשתמשים בו. זו עדיין השערה שבודקים, לא מסקנה.</li>
     </ul>
     <p><b>שיעורי בית עד מפגש 4:</b> כל חוליה ממשיכה בשיטת המחקר שלה (סקר, ראיונות, תצפיות, מחקר ברשת), אבל כולן על אותו מיקוד. כל חוליה מגישה תוצר משלה, ואת התמונה המשותפת בונים יחד בכיתה.</p>
+    </details>
   </article>
 
   <article class="session glass" id="session-02">
-    <div class="eyebrow">מפגש 2 · 28.10</div>
-    <h3>מחקר משתמשים</h3>
+    <details>
+    <summary><div class="eyebrow">מפגש 2 · 28.10</div>
+    <h3>מחקר משתמשים</h3></summary>
     <p>המטרה: לעבור מ״נראה לי שסטודנטים...״ להבנה שמבוססת על ראיות.</p>
     <ul>
       <li>למידה משותפת של 16 מושגי מחקר. כל סטודנט הכין ויזואל למושג אחד מראש.</li>
@@ -341,11 +438,13 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
       <li>הכי לא נוח להם להראות עבודה לא גמורה (1.7 מתוך 5).</li>
     </ul>
     <p><b>שיעורי בית עד מפגש 3:</b> מחקר בשטח בחוליות על סטודנטי המכון, דוח חוליה להצגה בכיתה, ורשומה ראשונה ביומן העיצוב האישי.</p>
+    </details>
   </article>
 
   <article class="session glass" id="session-01">
-    <div class="eyebrow">מפגש 1 · 21.10</div>
-    <h3>פתיחה: הקורס, עבודת צוות וכלים משותפים</h3>
+    <details>
+    <summary><div class="eyebrow">מפגש 1 · 21.10</div>
+    <h3>פתיחה: הקורס, עבודת צוות וכלים משותפים</h3></summary>
     <ul>
       <li>ארוחת בוקר משותפת והיכרות.</li>
       <li>מבנה הקורס והציפיות: מוצר אחד משותף, אחריות אישית, תוצרים אמיתיים.</li>
@@ -355,17 +454,20 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
       <img src="../maps/01-git/00-map.webp" alt="מפת מושגי העבודה במאגר קוד משותף" loading="lazy" width="2000" height="1125">
       <figcaption>מפת מושגי העבודה המשותפת, ממפגש הפתיחה.</figcaption>
     </figure>
-    <p><b>משוב הסטודנטים</b> <span class="note">(7 תשובות, ממוצע מתוך 5)</span></p>
+    <p><b>משוב הסטודנטים</b> <span class="note">(12 תשובות, ממוצע מתוך 5)</span></p>
     <ul>
-      <li>הפעילויות עזרו ללמוד באופן פעיל: <b>5.0</b></li>
-      <li>הרגישו בנוח לשאול ולהביע דעה: <b>4.7</b></li>
-      <li>הרעיונות המרכזיים היו ברורים: <b>4.6</b></li>
+      <li>הפעילויות עזרו ללמוד באופן פעיל: <b>4.8</b></li>
+      <li>הרגישו בנוח לשאול ולהביע דעה: <b>4.8</b></li>
+      <li>הרעיונות המרכזיים היו ברורים: <b>4.5</b></li>
       <li>ברור מה עושים עד המפגש הבא, והקצב התאים: <b>4.4</b></li>
     </ul>
     <p><b>שיעורי בית:</b> פתיחת חשבון, הצטרפות למאגר המשותף, ויזואל למושג מחקר, וראיון היכרות קולי עם סוכן בינה מלאכותית.</p>
+    </details>
   </article>
+  </details>
 
-  <h2>קולות מהכיתה</h2>
+  <details class="sec" open>
+  <summary><h2>קולות מהכיתה</h2></summary>
   <p class="lead">מתוך המשוב והראיון הקבוצתי. בלי שמות, ובניסוח מקוצר.</p>
   <ul class="quotes">
     <li class="glass">הבנתי כמה מבדק משתמשים עוזר למקד את העבודה, להבין מה חסר, ואיך דברים שתפסנו בצורה אחת נתפסים אצל המשתמשים בצורה אחרת.<small>משוב על מפגש 8</small></li>
@@ -379,8 +481,10 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
     <li class="glass">אל תחליטי כלום. תשאלי אותי. מי שמחליט בסוף זה אני.<small>ראיון קבוצתי, מפגש 2: מה אומרים לבינה המלאכותית לפני שמתחילים</small></li>
     <li class="glass">אפשר לבנות דברים לבד, גם בלי לדעת לתכנת.<small>ראיון קבוצתי, מפגש 2</small></li>
   </ul>
+  </details>
 
-  <h2>מה הסטודנטים יצרו</h2>
+  <details class="sec" open>
+  <summary><h2>מה הסטודנטים יצרו</h2></summary>
   <p class="lead">חלק מהוויזואלים שהסטודנטים הכינו כשיעורי בית, כל אחד למושג אחד. התמונות נוצרו בעזרת בינה מלאכותית, ואין בהן סטודנטים.</p>
   <div class="gallery">
     <figure><img src="../maps/02-research/13-behavior-pattern.jpg" alt="ויזואל למושג דפוס התנהגות" loading="lazy"><figcaption>דפוס התנהגות · מפגש 2</figcaption></figure>
@@ -393,8 +497,10 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
     <figure><img src="../maps/01-git/07-clone.jpg" alt="ויזואל למושג שכפול" loading="lazy"><figcaption>שכפול · מפגש 1</figcaption></figure>
   </div>
   <p class="note">כל הוויזואלים, משני המפגשים: <a href="../maps/">מפות המושגים</a></p>
+  </details>
 
-  <h2>מה אני לומד כמרצה</h2>
+  <details class="sec" open>
+  <summary><h2>מה אני לומד כמרצה</h2></summary>
   <p class="lead">תובנות ראשונות מהתחקיר אחרי כל מפגש. אלה התרשמויות, ונבדוק אותן מול המשוב.</p>
   <div class="learn">
     <div class="card glass keep">
@@ -420,20 +526,23 @@ footer { margin-top: 18px; font-size: 13px; color: var(--text-2); }
         <li>במפגש 3 שוב חרגנו בזמנים, והתנסות מעשית עם כלי בינה מלאכותית ירדה מהתוכנית. מעכשיו קובעים מראש נקודות עצירה בשיעור.</li>
         <li>30 הדקות האחרונות של כל מפגש שמורות להסבר שיעורי הבית. זו התחייבות שלי לסטודנטים.</li>
         <li>במפגש 5 שוב חרגנו מהזמן, ופגישות הגילדות עברו למפגש מקוון.</li>
-        <li>הקצב קיבל שוב את הציון הנמוך ביותר, גם במפגש 6 (3.3), ורבים מהמשתתפים היו בזום. נבדוק איך לצמצם תוכן ולשלב טוב יותר את המשתתפים מרחוק.</li>
+        <li>הקצב קיבל שוב את הציון הנמוך ביותר, גם במפגש 6 (3.2), ורבים מהמשתתפים היו בזום. נבדוק איך לצמצם תוכן ולשלב טוב יותר את המשתתפים מרחוק.</li>
         <li>במבדק הראשון כל נבדק עבר על כמה פיצ׳רים, והנבדקים הגיעו לאט. במבדק הבא כל פיצ׳ר מקבל עשר דקות משלו עם משימה מדויקת, ובין נבדק לנבדק מאפסים את האפליקציה.</li>
         <li>שיעורי הבית כבר לא אחידים לכל הכיתה אלא שונים לכל חוליה. במפגש 4 השאלה על הבהירות של שיעורי הבית קיבלה את הציון הנמוך ביותר, ולכן נבדוק את זה במשוב של מפגש 5.</li>
       </ul>
     </div>
   </div>
+  </details>
 
-  <h2>מה הלאה</h2>
+  <details class="sec" open>
+  <summary><h2>מה הלאה</h2></summary>
   <div class="next">
     <p><b>מפגש 9 · 16.12</b> שיחה אישית של רבע שעה עם כל סטודנט, ומבדק משתמשים שני, ממוקד בכל פיצ׳ר.</p>
     <p><b>משתמשי אלפא</b> לפחות עשרה סטודנטים מהמכון, מחוץ לכיתה, מתחילים להשתמש באפליקציה במהלך השבוע.</p>
     <p><b>מפגש 10</b> כל סטודנט יכול לתרום גם מחוץ למקצוע שלו: לעיצוב, לפיצ׳רים ולכל מה שמשפר את האפליקציה.</p>
     <p><b>בעוד כארבעה שבועות</b> השקה של האפליקציה לסטודנטים במכון.</p>
   </div>
+  </details>
 
   <div class="privacy">
     <p><b>על הדף הזה.</b> הדף נועד לצוות המכון והפקולטה. אין בו שמות סטודנטים, אין ציטוטים מזוהים, ואין נתונים על סטודנט מסוים. מספרים מוצגים רק כסיכום של כל הכיתה.</p>
